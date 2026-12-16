@@ -113,6 +113,14 @@
 #ol-index .journal a {
   align-items: start;
 }
+#ol-index .journal .primary img {
+  aspect-ratio: 1.7;
+  height: auto;
+  object-position: center;
+}
+#ol-index .journal [data-id='ol-blog-c01'] img {
+  object-position: 50% 5%;
+}
 #ol-index .journal svg {
   margin-top: 0.8em;
 }
