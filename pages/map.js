@@ -1,4 +1,4 @@
-const { routes, base } = JSON.parse(document.getElementById('map-data').textContent)
+const { routes, base, journal } = JSON.parse(document.getElementById('map-data').textContent)
 
 const root = document.documentElement
 const params = new URL(location.href).searchParams
@@ -39,27 +39,29 @@ const choice = (key, value, label) =>
   '">' +
   label +
   '</button>'
-const image = (key) => '<img alt="" src="' + base + '/assets/images/' + key + '.webp' + '">'
+const escapeText = (value) =>
+  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+const image = (key) => '<img alt="" src="' + base + '/assets/images/' + escapeText(key) + '.webp' + '">'
 const groups = [
   ['companies', 'CO', 'UAE', 'CY', 'SG', 'HK'],
   ['funds', 'FO', 'FD', 'TR'],
   ['licensing', 'LI', 'IG', 'CR'],
   ['banking', 'BA', 'BP', 'BC'],
 ]
-function link(id, kind = '', photo = '') {
+function link(id, kind = '', photo = '', title = t(...titles[id])) {
   return (
     '<a target="_blank" rel="noopener" class="' +
     kind +
     '" data-id="' +
-    id +
+    escapeText(id) +
     '" href="' +
-    routes[lang][id] +
+    escapeText(routes[lang][id]) +
     '?theme=' +
     theme +
     '">' +
     (photo ? image(photo) : '') +
     '<span>' +
-    t(...titles[id]) +
+    escapeText(title) +
     '</span>' +
     arrow +
     '</a>'
@@ -103,7 +105,9 @@ function paint() {
           '</section>',
       )
       .join('') +
-    '</div></main>' +
+    '</div><section class="sections journal">' +
+    journal[lang].map(({ id, title, image }) => link(id, 'primary', image, title)).join('') +
+    '</section></main>' +
     '<aside>' +
     link('PR', 'privacy') +
     '<p>' +

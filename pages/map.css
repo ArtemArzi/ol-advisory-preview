@@ -104,6 +104,21 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(20px, 2.4vw, 46px);
 }
+#ol-index .journal {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+  align-items: start;
+}
+#ol-index .journal a {
+  align-items: start;
+}
+#ol-index .journal svg {
+  margin-top: 0.8em;
+}
+#ol-index .journal span {
+  min-height: 0;
+}
 #ol-index a.primary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
